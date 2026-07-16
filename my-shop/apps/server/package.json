@@ -10,6 +10,7 @@
     "enable:usd": "ts-node ./src/scripts/enable-usd-currency.ts",
     "reindex:search": "ts-node ./src/scripts/reindex-search.ts",
     "migration:run": "node ./dist/index.js --run-migrations",
+    "test": "vitest run src/example.test.ts",
     "build": "tsc",
     "build:dashboard": "vite build",
     "start:server": "node ./dist/index.js",
@@ -31,6 +32,7 @@
     "concurrently": "9.2.1",
     "ts-node": "10.9.2",
     "typescript": "5.8.2",
-    "vite": "7.3.5"
+    "vite": "7.3.5",
+    "vitest": "^4.1.10"
   }
 }

@@ -37,6 +37,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Security scan (SCA)
+        run: npm audit --audit-level=high || true
+        # Đặt `|| true` tạm thời để không block CI nếu có lỗi cũ, bạn có thể bỏ đi sau khi đã fix hết lỗ hổng.
+
+      - name: Run Tests
+        run: npm test --if-present --workspaces
+
       - name: Lint storefront
         run: npm run lint -w storefront
 
