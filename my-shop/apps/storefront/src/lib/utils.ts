@@ -41,7 +41,7 @@ export function getVendureAssetUrl(url: string | null | undefined): string {
  * use the `unoptimized` prop to avoid 500 errors from Next.js trying to
  * proxy an image that may not exist on the remote disk.
  */
-export function isCloudinaryUrl(url: string): boolean {
+function isCloudinaryUrl(url: string): boolean {
   return url.includes('res.cloudinary.com')
 }
 

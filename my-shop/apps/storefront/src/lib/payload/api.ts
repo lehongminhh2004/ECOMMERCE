@@ -12,7 +12,7 @@ const PAYLOAD_PUBLIC_URL = process.env.NEXT_PUBLIC_PAYLOAD_URL || PAYLOAD_API_UR
 const PAYLOAD_FALLBACK_LOCALE = 'en'
 const PAYLOAD_FETCH_TIMEOUT_MS = +(process.env.PAYLOAD_FETCH_TIMEOUT_MS || 15000)
 
-export interface Media {
+interface Media {
   id: string
   url: string
   alt: string
@@ -20,7 +20,7 @@ export interface Media {
   height?: number
 }
 
-export interface HeroBlock {
+interface HeroBlock {
   blockType: 'hero'
   title: string
   subtitle?: string
@@ -29,18 +29,18 @@ export interface HeroBlock {
   ctaLink?: string
 }
 
-export interface FeaturedProductsBlock {
+interface FeaturedProductsBlock {
   blockType: 'featuredProducts'
   title?: string
   productSlugs?: Array<{ slug: string; id?: string }>
 }
 
-export interface ContentBlock {
+interface ContentBlock {
   blockType: 'contentBlock'
   content?: any // Lexical rich text JSON structure
 }
 
-export interface CallToActionBlock {
+interface CallToActionBlock {
   blockType: 'ctaBlock'
   title: string
   description?: string
@@ -48,7 +48,7 @@ export interface CallToActionBlock {
   buttonLink?: string
 }
 
-export interface BlogPostsBlock {
+interface BlogPostsBlock {
   blockType: 'blogPosts'
   title: string
   limit?: number | null

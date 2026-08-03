@@ -83,7 +83,7 @@ export async function createCustomerAddress(address: AddressInput) {
     return result.data.createCustomerAddress;
 }
 
-export async function transitionToArrangingPayment() {
+async function transitionToArrangingPayment() {
     const locale = await getLocale();
     const result = await mutate(
         TransitionOrderToStateMutation,

@@ -86,7 +86,7 @@ export function LexicalRenderer({ content }: { content: any }) {
   )
 }
 
-export function ProductCardSkeleton() {
+function ProductCardSkeleton() {
   return (
     <div className="bg-card rounded-xl overflow-hidden border border-border w-full max-w-sm my-6">
       <div className="aspect-square bg-muted animate-pulse" />
@@ -98,7 +98,7 @@ export function ProductCardSkeleton() {
   )
 }
 
-export function ProductCarouselSkeleton() {
+function ProductCarouselSkeleton() {
   return (
     <div className="mb-16 space-y-4">
       <div className="h-8 bg-muted animate-pulse rounded w-48 mb-6" />
@@ -121,7 +121,7 @@ interface VendureProductBlockProps {
   productId: string
 }
 
-export async function VendureProductBlockComponent({ productId }: VendureProductBlockProps) {
+async function VendureProductBlockComponent({ productId }: VendureProductBlockProps) {
   const product = await getVendureProductById(productId)
   if (!product) return null
 
@@ -142,7 +142,7 @@ interface HeroProps {
   ctaLink?: string
 }
 
-export function HeroBlockComponent({ title, subtitle, backgroundImage, ctaText, ctaLink }: HeroProps) {
+function HeroBlockComponent({ title, subtitle, backgroundImage, ctaText, ctaLink }: HeroProps) {
   const imageUrl = backgroundImage && typeof backgroundImage === 'object' && backgroundImage.url
     ? getPayloadMediaUrl(backgroundImage.url)
     : ''
@@ -187,7 +187,7 @@ interface FeaturedProductsProps {
   productSlugs?: Array<{ slug: string }>
 }
 
-export async function FeaturedProductsBlockComponent({ title, productSlugs }: FeaturedProductsProps) {
+async function FeaturedProductsBlockComponent({ title, productSlugs }: FeaturedProductsProps) {
   const slugs = productSlugs?.map((p) => p.slug) || []
   if (slugs.length === 0) return null
 
@@ -208,7 +208,7 @@ interface ContentBlockProps {
   content?: any
 }
 
-export function ContentBlockComponent({ content }: ContentBlockProps) {
+function ContentBlockComponent({ content }: ContentBlockProps) {
   if (!content) return null
   return (
     <div className="container mx-auto px-4 py-8 mb-16 max-w-4xl">
@@ -225,7 +225,7 @@ interface CTAProps {
   buttonLink?: string
 }
 
-export function CallToActionBlockComponent({ title, description, buttonText, buttonLink }: CTAProps) {
+function CallToActionBlockComponent({ title, description, buttonText, buttonLink }: CTAProps) {
   return (
     <section className="bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-3xl p-8 md:p-12 mb-16 text-center shadow-sm">
       <h3 className="text-2xl md:text-3xl font-bold mb-4">{title}</h3>
@@ -249,7 +249,7 @@ interface RenderBlocksProps {
   blocks?: PageBlock[]
 }
 
-export function BlogPostsSkeleton() {
+function BlogPostsSkeleton() {
   return (
     <div className="mb-16 space-y-4">
       <div className="h-8 bg-muted animate-pulse rounded w-48 mb-6" />
@@ -268,7 +268,7 @@ interface BlogPostsProps {
   limit?: number | null
 }
 
-export async function BlogPostsBlockComponent({ title, limit }: BlogPostsProps) {
+async function BlogPostsBlockComponent({ title, limit }: BlogPostsProps) {
   const posts = await getPosts(limit)
   if (!posts || posts.length === 0) return null
 

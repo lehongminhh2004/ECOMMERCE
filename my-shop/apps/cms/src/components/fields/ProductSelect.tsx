@@ -159,5 +159,5 @@ export const ProductSelect: React.FC<ProductSelectProps> = ({ path, field }) => 
   )
 }
 
-export default ProductSelect
+
 
