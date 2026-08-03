@@ -261,7 +261,7 @@ const viFacetValues: Record<string, string> = {
     green: 'Xanh lá',
 };
 
-export function getLocalizedCollectionName(slug: string | undefined, fallback: string, locale: string): string {
+function getLocalizedCollectionName(slug: string | undefined, fallback: string, locale: string): string {
     if (locale !== 'vi' || !slug) {
         return fallback;
     }

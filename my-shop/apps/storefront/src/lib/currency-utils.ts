@@ -1,4 +1,4 @@
-export function getCurrencyFractionDigits(currencyCode: string): number {
+function getCurrencyFractionDigits(currencyCode: string): number {
     const zeroDecimalCurrencies = ['VND', 'JPY', 'KRW', 'UGX', 'CLP', 'PYG', 'RWF', 'BIF', 'DJF', 'GNF', 'KMF', 'LAK', 'MGA', 'VUV', 'XAF', 'XOF', 'XPF'];
     if (zeroDecimalCurrencies.includes(currencyCode.toUpperCase())) {
         return 0;
